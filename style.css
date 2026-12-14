@@ -15,7 +15,7 @@
   --line:#E5E7EB;
   --accent:#2563EB;
   --accent-ink:#fff;
-  --hero-bg:#090808;
+  --hero-bg:#0B090A; /* должен совпадать с фоном фото me.jpg */
   --radius:6px;
   --pill:999px;
   /* боковой отступ: контент шириной 1320px по центру, на узких экранах 24px */
@@ -302,7 +302,7 @@ footer.bottom{padding:40px var(--px) 36px;background:var(--bg);color:var(--muted
     top:auto;left:0;right:0;bottom:0;
     width:auto;
     height:55%;
-    background:linear-gradient(to bottom,rgba(9,8,8,0),var(--hero-bg));
+    background:linear-gradient(to bottom,rgba(11,9,10,0),var(--hero-bg));
   }
   .photo{
     object-position:62% center; /* лицо точно по центру кадра */
