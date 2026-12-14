@@ -316,7 +316,8 @@ footer.bottom{padding:40px var(--px) 36px;background:var(--bg);color:var(--muted
   .hero-contacts a{font-size:1.15rem;font-weight:600} /* контакты крупнее и жирнее */
   .hero-contacts{gap:4px} /* расстояния между контактами меньше */
   header.top{padding-top:10px;padding-bottom:10px} /* отступ сверху вдвое меньше */
-  .hero{padding:0 0 32px} /* шапка на всю ширину экрана, без полей */
+  body{padding-top:0} /* на телефонах с чёлкой не оставляем светлую полосу сверху: фото уходит под неё */
+  .hero{padding:0} /* шапка на всю ширину экрана, без полей сверху, снизу и по бокам */
   .hero-card{border-radius:0;box-shadow:none!important} /* без скруглений и рамки */
   .cols,.small,.skills,.contact{grid-template-columns:1fr;gap:32px}
   .gallery{grid-template-columns:repeat(2,1fr)}
