@@ -22,7 +22,20 @@
   --px:max(24px,calc((100% - 1320px)/2 + 24px));
   --sans:'Google Sans','Product Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
+  --stick-bg:rgba(248,249,250,.92);
   color-scheme:light;
+}
+/* тёмная тема: переключается кнопкой, выбор хранится в localStorage */
+:root[data-theme="dark"]{
+  --bg:#0F1114;
+  --bg2:#16191D;
+  --ink:#EDEFF2;
+  --muted:#9AA0A6;
+  --line:#2A2E34;
+  --accent:#5B8DEF;
+  --accent-ink:#0B1220;
+  --stick-bg:rgba(15,17,20,.92);
+  color-scheme:dark;
 }
 
 /* 2. База */
@@ -96,6 +109,13 @@ header.top nav a[aria-current="true"]{
 /* Затемнение слева от фото убрано на десктопе.
    На мобильной версии оно включается обратно (см. раздел 12). */
 .hero-right::before{display:none}
+/* левый край фото плавно растворяется в фоне карточки; лицо не затемняется */
+@media (min-width:821px){
+  .hero-right{
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 64px);
+    mask-image:linear-gradient(to right,transparent 0,#000 64px);
+  }
+}
 .photo{
   position:absolute; /* вне потока: высоту задаёт левая колонка */
   top:0;right:0;bottom:0;left:0;
@@ -122,8 +142,8 @@ header.top nav a[aria-current="true"]{
   transition:transform .2s,filter .2s,border-color .2s;
 }
 .btn.sm{padding:7px 16px;font-size:.9rem}
-.btn.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-.btn.main:hover{filter:brightness(1.1);-webkit-transform:translateY(-2px);transform:translateY(-2px);color:#fff}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.main:hover{filter:brightness(1.1);-webkit-transform:translateY(-2px);transform:translateY(-2px);color:var(--accent-ink)}
 
 .link{
   display:inline-flex;
@@ -228,7 +248,7 @@ footer.bottom{padding:40px var(--px) 36px;background:var(--bg);color:var(--muted
   gap:12px;
   padding:calc(10px + env(safe-area-inset-top,0px)) var(--px) 10px;
   background:var(--bg);
-  background:rgba(248,249,250,.92);
+  background:var(--stick-bg);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
   box-shadow:0 6px 24px rgba(0,0,0,.08);
@@ -317,9 +337,9 @@ footer.bottom{padding:40px var(--px) 36px;background:var(--bg);color:var(--muted
 /* 13. Печать */
 @page{margin:14mm}
 @media print{
-  :root{--bg:#fff;--bg2:#fff;--ink:#000;--muted:#444;--line:#ccc;--px:0px}
+  :root,:root[data-theme="dark"]{--bg:#fff;--bg2:#fff;--ink:#000;--muted:#444;--line:#ccc;--px:0px;--accent:#2563EB;--accent-ink:#fff}
   body{padding:0;background:#fff;color:#000;font-size:10.5pt;line-height:1.45}
-  .stick,header.top,.cta,footer.bottom,.hero-right::before{display:none!important}
+  .stick,header.top,.cta,footer.bottom,.hero-right::before,.cfg,.theme-toggle{display:none!important}
   .rv,.hero{opacity:1!important;-webkit-transform:none!important;transform:none!important;-webkit-animation:none!important;animation:none!important;transition:none!important}
   .hero,main>section,.band{padding:16pt 0!important;background:#fff!important;border:0}
   .hero-card{background:#fff!important;color:#000!important}
@@ -333,4 +353,111 @@ footer.bottom{padding:40px var(--px) 36px;background:var(--bg);color:var(--muted
   .case figure img{-webkit-transform:none!important;transform:none!important}
   .contact{grid-template-columns:1fr}
   a{text-decoration:none;color:#000}
+}
+
+/* 14. Переключатель темы */
+.theme-toggle{
+  position:fixed;
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  z-index:60;
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:var(--bg);
+  color:var(--ink);
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.15);
+  transition:transform .2s,background-color .2s,border-color .2s;
+}
+.theme-toggle:hover{-webkit-transform:scale(1.07);transform:scale(1.07);border-color:var(--accent)}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .i-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .i-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .i-moon{display:none}
+:root[data-theme="dark"] .hero-card{box-shadow:0 0 0 1px var(--line)}
+:root[data-theme="dark"] .case figure img,
+:root[data-theme="dark"] .gallery img{filter:brightness(.92)}
+#contact{border-top:1px solid var(--line)}
+
+/* 15. Мини-конфигуратор */
+.cfg-lead{margin:-12px 0 32px;max-width:62ch;color:var(--muted)}
+.cfg-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
+.cfg-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.cfg-steps{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex:1;max-width:360px}
+.cfg-steps li{flex:1;height:4px;border-radius:var(--pill);background:var(--line);transition:background-color .3s}
+.cfg-steps li.on{background:var(--accent)}
+.cfg-count{margin:0;color:var(--muted);font-size:.95rem;white-space:nowrap}
+.cfg-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.cfg fieldset{border:0;margin:0;padding:0;min-width:0}
+.cfg legend{font-size:1.35rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0 0 16px;padding:0}
+.cfg-opts{display:grid;gap:12px}
+.cfg-opt{position:relative;display:block}
+.cfg-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cfg-opt span{display:block;padding:16px 18px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.cfg-opt strong{display:block}
+.cfg-opt small{color:var(--muted);font-size:.9rem}
+.cfg-opt input:hover + span{border-color:var(--muted)}
+.cfg-opt input:checked + span{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+.cfg-opt input:focus-visible + span{outline:3px solid var(--accent);outline-offset:3px}
+.cfg-range{display:grid;gap:8px;margin-bottom:24px}
+.cfg-range label{display:flex;justify-content:space-between;font-weight:500}
+.cfg-range output{color:var(--accent);font-weight:700}
+.cfg input[type="range"]{width:100%;accent-color:var(--accent)}
+.cfg-hint{margin:0;color:var(--muted);font-size:.9rem}
+
+.cfg-preview{position:sticky;top:96px}
+.cfg-stage{position:relative;aspect-ratio:2/1;border:1px dashed var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.cfg-screen{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:33%;
+  height:42%;
+  -webkit-transform:translateX(-50%);
+  transform:translateX(-50%);
+  border-radius:2px;
+  background-image:
+    linear-gradient(to right,rgba(0,0,0,.4) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(0,0,0,.4) 1px,transparent 1px),
+    linear-gradient(135deg,#2563eb,#7c3aed 55%,#ec4899);
+  background-size:calc(100% / var(--cols,8)) 100%,100% calc(100% / var(--rows,5)),100% 100%;
+  background-repeat:repeat-x,repeat-y,no-repeat;
+  transition:width .3s var(--ease),height .3s var(--ease);
+}
+.cfg-human{position:absolute;left:3%;bottom:0;z-index:2;width:3.2%;height:30%;border-radius:999px 999px 2px 2px;background:var(--muted);opacity:.7}
+.cfg-dim{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.9rem}
+.cfg-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+.cfg-facts div{padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.cfg-facts dt{color:var(--muted);font-size:.85rem}
+.cfg-facts dd{margin:0;font-weight:700;font-size:1.1rem}
+
+.cfg-nav{display:flex;gap:12px;margin-top:24px}
+.cfg-nav[hidden],.cfg [hidden]{display:none}
+button.btn{background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.cfg-form-title{margin:0 0 16px}
+.cfg-summary{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.cfg-fields{display:grid;gap:14px}
+.cfg-fields label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+.cfg-fields input,.cfg-fields textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--ink);
+  font:inherit;
+}
+.cfg-fields textarea{min-height:96px;resize:vertical}
+.cfg-send{margin-top:16px}
+.cfg-status{min-height:1.4em;margin:12px 0 0;color:var(--muted);font-size:.95rem}
+
+@media (max-width:820px){
+  .cfg-card{padding:20px}
+  .cfg-body{grid-template-columns:1fr;gap:28px}
+  .cfg-preview{position:static;order:-1}
 }
