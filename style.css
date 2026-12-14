@@ -93,15 +93,9 @@ header.top nav a[aria-current="true"]{
 .hero-btn-wrap .btn{padding-left:53px;padding-right:53px} /* кнопка шире примерно на 30% */
 
 .hero-right{position:relative;min-height:360px;overflow:hidden}
-.hero-right::before{ /* плавный переход фото в фон карточки */
-  content:"";
-  position:absolute;
-  top:0;bottom:0;left:0;
-  width:90px;
-  background:linear-gradient(to right,var(--hero-bg) 0,rgba(9,8,8,.85) 20%,rgba(9,8,8,.45) 50%,rgba(9,8,8,.12) 80%,rgba(9,8,8,0) 100%);
-  z-index:1;
-  pointer-events:none;
-}
+/* Затемнение слева от фото убрано на десктопе.
+   На мобильной версии оно включается обратно (см. раздел 12). */
+.hero-right::before{display:none}
 .photo{
   position:absolute; /* вне потока: высоту задаёт левая колонка */
   top:0;right:0;bottom:0;left:0;
@@ -279,7 +273,12 @@ footer.bottom{padding:40px var(--px) 36px;background:var(--bg);color:var(--muted
   header.top{display:none} /* верхнее меню скрыто на мобильной версии */
   .hero-card{grid-template-columns:1fr}
   .hero-right{order:-1;min-height:250px} /* фото сверху */
-  .hero-right::before{ /* затухание фото вниз, в чёрный фон карточки */
+  .hero-right::before{ /* затухание фото вниз, в чёрный фон карточки (на мобильной оставлено) */
+    display:block;
+    content:"";
+    position:absolute;
+    z-index:1;
+    pointer-events:none;
     top:auto;left:0;right:0;bottom:0;
     width:auto;
     height:55%;
