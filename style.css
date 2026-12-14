@@ -18,8 +18,8 @@
   --hero-bg:#090808;
   --radius:6px;
   --pill:999px;
-  /* боковой отступ: контент шириной 1200px по центру, на узких экранах 24px */
-  --px:max(24px,calc((100% - 1200px)/2 + 24px));
+  /* боковой отступ: контент шириной 1320px по центру, на узких экранах 24px */
+  --px:max(24px,calc((100% - 1320px)/2 + 24px));
   --sans:'Google Sans','Product Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
